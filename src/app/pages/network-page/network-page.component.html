@@ -424,6 +424,128 @@
     </div>
   </div>
 </esn-article>
+<!-- Conciliation Committee -->
+<esn-article [title]="'The Conciliation Committee'" [grayBg]="true">
+  <p>
+    The Conciliation Committee acts as a mediator and arbitrator within ESN
+    Germany. It helps to resolve disputes between individuals, sections or
+    bodies of the association that arise from membership or from work within
+    ESN, and it ensures that our Code of Conduct is upheld. Its members are
+    elected for a mandate of one year by the sections, work on a voluntary basis
+    and must be impartial and independent of the parties involved. Only members
+    of local sections can be elected, with a maximum of one person per section.
+    The mandate starts on the 15th of March after the General Assembly that
+    elected them. The committee only meets when its work is needed and reports
+    to the General Assembly at least once a year. It consists of three people:
+    the Main Conciliator, the Vice Conciliator and the Conciliation Officer.
+  </p>
+  <p class="pt-4">The current members of the Conciliation Committee are:</p>
+  <ng-container *ngIf="CCPositions; else loading">
+    <div
+      class="mb-8 font-body m-auto flex flex-wrap items-start justify-evenly"
+    >
+      <div *ngFor="let cc of CCPositions">
+        <figure
+          class="py-4 px-6 inline-block relative hoverimgcontainer bg-whitebg"
+        >
+          <ng-container *ngIf="cc.portrait; else portraitcc">
+            <img
+              class="h-56 hoverimg"
+              src="{{ directusImageUrl }}{{ cc.portrait }}?height=300"
+              alt="{{ cc.name }}"
+            />
+          </ng-container>
+          <ng-template #portraitcc>
+            <img
+              class="h-56 hoverimg"
+              src="/assets/portrait.png"
+              alt="no image for this person"
+            />
+          </ng-template>
+          <figcaption class="text-left bg-whitebg">
+            <p class="pt-2 text-lg font-bold">{{ cc.position }}</p>
+            <p class="text-lg">{{ cc.name }}</p>
+          </figcaption>
+          <div class="middle text-black">
+            <p class="text-md">
+              {{ cc.position_description }}
+              <br />
+            </p>
+            <p class="text-md pt-2 font-bold">
+              <a
+                href="mailto:{{ cc.email }}"
+                target="_blank"
+                rel="noopener"
+                class="cursor-pointer hover:underline"
+                >{{ cc.email }}</a
+              >
+            </p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </ng-container>
+</esn-article>
+<!-- Chairing Team -->
+<esn-article [title]="'The Chairing Team'">
+  <p>
+    The Chairing Team prepares and leads the General Assembly, the highest
+    decision-making body of ESN Germany. It makes sure that discussions are
+    structured and that decisions and elections are carried out properly. The
+    Main Chair organises the work of the team and is the contact point for
+    sections and bodies, while the other team members take the minutes, support
+    the Main Chair and take care of the technical equipment. The team consists
+    of two to three people, who are elected for a mandate of one year by the
+    sections and work on a voluntary basis. The mandate starts on the 1st of
+    December.
+  </p>
+  <p class="pt-4">The current members of the Chairing Team are:</p>
+  <ng-container *ngIf="CTPositions; else loading">
+    <div
+      class="mb-8 font-body m-auto flex flex-wrap items-start justify-evenly"
+    >
+      <div *ngFor="let ct of CTPositions">
+        <figure
+          class="py-4 px-5 inline-block relative hoverimgcontainer bg-white"
+        >
+          <ng-container *ngIf="ct.portrait; else portraitct">
+            <img
+              class="h-56 hoverimg"
+              src="{{ directusImageUrl }}{{ ct.portrait }}?height=300"
+              alt="{{ ct.name }}"
+            />
+          </ng-container>
+          <ng-template #portraitct>
+            <img
+              class="h-56 hoverimg"
+              src="/assets/portrait.png"
+              alt="no image for this person"
+            />
+          </ng-template>
+          <figcaption class="text-left bg-white">
+            <p class="pt-2 text-lg font-bold">{{ ct.position }}</p>
+            <p class="text-lg">{{ ct.name }}</p>
+          </figcaption>
+          <div class="middle text-black">
+            <p class="text-md">
+              {{ ct.position_description }}
+              <br />
+            </p>
+            <p class="text-md pt-2 font-bold">
+              <a
+                href="mailto:{{ ct.email }}"
+                target="_blank"
+                rel="noopener"
+                class="cursor-pointer hover:underline"
+                >{{ ct.email }}</a
+              >
+            </p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </ng-container>
+</esn-article>
 <!-- Alumni -->
 <esn-article [title]="'The Alumni'" [grayBg]="true">
   <p class="pb-4">

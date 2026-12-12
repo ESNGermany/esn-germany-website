@@ -21,6 +21,8 @@ export class BoardPositionsService {
   private NBSubject = new BehaviorSubject<BoardPositionItem[]>([]);
   private RCSubject = new BehaviorSubject<BoardPositionItem[]>([]);
   private BSSubject = new BehaviorSubject<BoardPositionItem[]>([]);
+  private CCSubject = new BehaviorSubject<BoardPositionItem[]>([]);
+  private CTSubject = new BehaviorSubject<BoardPositionItem[]>([]);
 
   constructor(
     private http: HttpClient,
@@ -30,6 +32,8 @@ export class BoardPositionsService {
     this.fetchBoard('NB'); // national board
     this.fetchBoard('RC'); // regional coordinators
     this.fetchBoard('BS'); // board supporters
+    this.fetchBoard('CC'); // conciliation committee
+    this.fetchBoard('CT'); // chairing team
   }
 
   public getBoardPositions(board: string): Observable<BoardPositionItem[]> {
@@ -42,6 +46,10 @@ export class BoardPositionsService {
         return this.RCSubject.asObservable();
       case 'BS':
         return this.BSSubject.asObservable();
+      case 'CC':
+        return this.CCSubject.asObservable();
+      case 'CT':
+        return this.CTSubject.asObservable();
     }
   }
 
@@ -73,6 +81,12 @@ export class BoardPositionsService {
             break;
           case 'BS':
             this.BSSubject.next(positions?.data);
+            break;
+          case 'CC':
+            this.CCSubject.next(positions?.data);
+            break;
+          case 'CT':
+            this.CTSubject.next(positions?.data);
             break;
         }
       });

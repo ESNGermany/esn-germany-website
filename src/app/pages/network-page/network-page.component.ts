@@ -30,6 +30,8 @@ export class NetworkPageComponent implements OnInit {
   public ABPositions: BoardPositionItem[];
   public RCPositions: BoardPositionItem[];
   public BSPositions: BoardPositionItem[];
+  public CCPositions: BoardPositionItem[];
+  public CTPositions: BoardPositionItem[];
   public teamsList: TeamsItem[];
 
   constructor(
@@ -65,6 +67,23 @@ export class NetworkPageComponent implements OnInit {
     this.boardPositionService.getBoardPositions('BS').subscribe({
       next: (positions?: BoardPositionItem[]) => {
         this.BSPositions = positions;
+      },
+      error: (error) => {
+        console.error(error);
+      },
+    });
+
+    this.boardPositionService.getBoardPositions('CC').subscribe({
+      next: (positions?: BoardPositionItem[]) => {
+        this.CCPositions = positions;
+      },
+      error: (error) => {
+        console.error(error);
+      },
+    });
+    this.boardPositionService.getBoardPositions('CT').subscribe({
+      next: (positions?: BoardPositionItem[]) => {
+        this.CTPositions = positions;
       },
       error: (error) => {
         console.error(error);
